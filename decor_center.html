@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр Декоративных Штукатурок</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.0.5/index.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+ 
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+ 
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+ 
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+ 
+        .logo span {
+            color: #888;
+        }
+ 
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+ 
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+ 
+        .nav-links a:hover {
+            color: #fff;
+        }
+ 
+        /* Главный блок */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+        }
+ 
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://image.qwenlm.ai/public_source/77911787-0052-418b-bbe1-ed44089668e1/175ff0e89-be25-4313-98a6-1d0f66aaaf92.png') center/cover;
+            opacity: 0.3;
+        }
+ 
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+ 
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+        }
+ 
+        .hero h1 span {
+            color: #888;
+        }
+ 
+        .hero-slogan {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+ 
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #444 0%, #222 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #555;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+ 
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            border-color: #777;
+        }
+ 
+        /* Блок о сайте */
+        .about {
+            padding: 6rem 2rem;
+            background: #222;
+        }
+ 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-align: center;
+        }
+ 
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+ 
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+ 
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+ 
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+ 
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+            /* padding: 5px; */
+        }
+ 
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Преимущества */
+        .advantages {
+            padding: 6rem 2rem;
+            background: #1a1a1a;
+        }
+ 
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+ 
+        .advantage-card {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+ 
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: #555;
+        }
+ 
+        .advantage-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+ 
+        .advantage-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+ 
+        .advantage-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+ 
+        /* Товары */
+        .products {
+            padding: 6rem 2rem;
+            background: #222;
+        }
+ 
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+ 
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+ 
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+ 
+        .product-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+ 
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+ 
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image-1 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image-1 img {
+            transform: scale(1.1);
+        }
+ 
+        .product-info {
+            padding: 1.5rem;
+        }
+ 
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+ 
+        .product-info p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+ 
+        /* CTA блок */
+        .cta {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            text-align: center;
+        }
+ 
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+ 
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #aaa;
+        }
+ 
+        /* Контакты */
+        .contacts {
+            padding: 6rem 2rem;
+            background: #1a1a1a;
+        }
+ 
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+ 
+        .contact-card {
+            background: #222;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+ 
+        .contact-card:hover {
+            border-color: #555;
+            transform: translateY(-5px);
+        }
+ 
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+ 
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+ 
+        .contact-card p, .contact-card a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+ 
+        .contact-card a:hover {
+            color: #fff;
+        }
+ 
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+ 
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            border: 1px solid #333;
+        }
+ 
+        .social-link:hover {
+            background: #444;
+            transform: translateY(-3px);
+        }
+ 
+        .cta-text {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: #888;
+        }
+ 
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+ 
+            .hero-slogan {
+                font-size: 1.2rem;
+            }
+ 
+            .nav-links {
+                display: none;
+            }
+ 
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+ 
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+ 
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+ 
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Центр Декоративных Штукатурок</div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#products">Каталог</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+ 
+    <!-- Главный блок -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Центр Декоративных Штукатурок</h1>
+            <p class="hero-slogan">Превращаем стены в произведения искусства</p>
+            <a href="#products" class="btn-primary">Смотреть каталог</a>
+        </div>
+    </section>
+ 
+    <!-- О сайте -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">О нашем центре</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Центр Декоративных Штукатурок — это специализированный магазин декоративных штукатурок премиум-класса. Мы предлагаем широкий ассортимент материалов от ведущих мировых производителей.</p>
+                    <p>Наш сайт поможет вам выбрать идеальное покрытие для вашего интерьера или экстерьера. Здесь вы найдете подробные описания, примеры применения и профессиональные консультации.</p>
+                    <p>Мы работаем как с частными клиентами, так и с профессиональными дизайнерами и строителями, предоставляя полный спектр услуг от подбора материала до обучения технике нанесения.</p>
+                </div>
+                <div class="about-image">
+                    <img src="3ab4ecf8-7eac-4035-85a5-a3a44ef92356.jpeg" alt="Декоративная штукатурка">
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Преимущества -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">🏆</div>
+                    <h3>Премиальное качество</h3>
+                    <p>Работаем только с проверенными производителями. Все материалы сертифицированы и соответствуют европейским стандартам качества.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🎨</div>
+                    <h3>Широкий ассортимент</h3>
+                    <p>Более 50 видов декоративных покрытий: от классической венецианской штукатурки до современных текстурных решений.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">👨‍🔧</div>
+                    <h3>Профессиональная поддержка</h3>
+                    <p>Наши специалисты помогут подобрать материал, рассчитают расход и предоставят подробные инструкции по нанесению.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Товары -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Наш каталог</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="silk_lux_baza.jpg" alt="Тонкослойные штукатурки">
+                    </div>
+                    <div class="product-info">
+                        <h3>Тонкослойные штукатурки</h3>
+                        <p>Использование тонкослойной декоративной штукатурки в дизайне интерьеров – это модно, красиво и престижно. Текстурное покрытие с интересным рисунком очень эффектно выглядит, отличается простотой в нанесении и длительным сроком службы.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="sh-fakturnaya-6-700x700.jpg" alt="Фактурные штукатурки">
+                    </div>
+                    <div class="product-info">
+                        <h3>Фактурные штукатурки</h3>
+                        <p>Дизайнеры при создании своих проектов обязательно учитывают модные тенденции. В таком деле им отлично помогает фактурная штукатурка. Пластичные смеси с различными наполнителями при нанесении на стену образуют невероятно красивый, рельефный рисунок, который может каждый раз быть разным.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-1">
+                        <img src="Screenshot_1.png" alt="Декоративные краски и составы">
+                    </div>
+                    <div class="product-info">
+                        <h3>Декоративные краски и составы</h3>
+                        <p>Среди самых модных решений последних лет все чаще встречаются проекты с использованием разнообразных декоративных красок и составов. Материалы выпускаются в очень широком ассортименте, что предоставляет практически безграничные возможности для реализации творческих идей.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-1">
+                        <img src="dcbcf3fa-c5c2-4bc1-bd44-bf01fe1e8362.jpeg" alt="Стеновые панели Скала">
+                        <img src="8486dd7d-7146-4c95-8356-171512bc3305.jpeg" alt="Стеновые панели Скала">
+                    </div>
+                    <div class="product-info">
+                        <h3>Стеновые панели "Скала"</h3>
+                        <p>Фактурные панели «Скала»3D-панели с эффектом натурального камня создают впечатляющую игру света и тени, добавляя интерьеру монументальности и природной мощи. Помогают создать стиль лофт, минимализм или скандинавский стиль с ярким акцентом.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="9d6ba1e9-e8a9-4fd9-b16b-495d9ca0338e.jpeg" alt="Стеновые панели из ПВХ (Интерьер)">
+                    </div>
+                    <div class="product-info">
+                        <h3>Стеновые панели из ПВХ (Интерьер)</h3>
+                        <p>Экологичные панели из бамбукового волокна эстетичные и натуральные панели, которые привносят в интерьер тепло и уют природы. Отличное решение для создания акцентных стен в жилых и коммерческих помещениях.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-1">
+                        <img src="b4089c45-175e-4ce6-8a61-c64755f652ef.jpeg" alt="Акустическая панель (Полиэфирное волокно)">
+                    </div>
+                    <div class="product-info">
+                        <h3>Акустическая панель (Полиэфирное волокно)</h3>
+                        <p>Акустические 3D-панелиСовмещают в себе декоративную функцию и практическую пользу. Эти панели не только становятся стильным элементом оформления, но и эффективно поглощают шум, создавая комфортную звуковую среду в офисах, переговорных, домашних кинотеатрах и гостиных.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-1">
+                        <!-- <img src="42d5ebb8-68d7-445a-a6eb-7adbfae8725c.jpeg" alt="Фасадная панель ДПК"> -->
+                        <img src="dd85bef1-cd3f-4fcd-a46c-75a16acf7ea3.jpeg" alt="Фасадная панель ДПК">
+                        <img src="09f3e4a9-70c5-41fd-87d8-43ef0f636203.jpeg" alt="Фасадная панель ДПК">
+                    </div>
+                    <div class="product-info">
+                        <h3>Фасадная панель ДПК</h3>
+                        <p>Универсальная панель из ДПК (древесно-полимерного композита) изготовлены методом ко-экструзии. <br>Универсальная и современная панель, может применяться для отделки фасадов, облицовки террас, веранд и беседок. <br>Панели можно монтировать на стенах и потолке, а так же использовать при изготовлени и барных стоек и перегородок в лаунж зонах.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CTA блок -->
+    <section class="cta">
+        <div class="container">
+            <h2>Готовы преобразить ваше пространство</h2>
+            <p>Получите бесплатную консультацию и расчет материалов</p>
+            <a href="#contacts" class="btn-primary">Заказать консультацию</a>
+        </div>
+    </section>
+ 
+    <!-- Контакты -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <a href="tel:+79188644810">+7 (918) 864-48-10</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">️@</div>
+                    <h3>Email</h3>
+                    <a href="mailto:554049@inbox.ru">554049@inbox.ru</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p>г. Ставрополь, ул. 45-я Параллель, 33</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⌚</div>
+                    <h3>Режим работы</h3>
+                    <p>Пн-пт: 9:00-18:00<br>Сб: 9:00-16:00<br>Вс: Выходной
+                    </p>
+                </div>
+            </div>
+            
+            <!-- <div class="social-links">
+                <a href="#" class="social-link" title="ВКонтакте">VK</a>
+                <a href="#" class="social-link" title="MAX">MX</a>
+            </div> -->
+
+            <div class="social-links">
+                <!-- <a href="#" class="social-link" title="MAX">MAX</a> -->
+                <!-- <a href="#" class="social-link" title="Авито">АВИТО</a> -->
+                <a href="https://max.ru/u/f9LHodD0cOInc5oWFuUFk1vlZHHxlzLke5-drHx3sEHMpfoslM9WrnJpn9E" class="social-link" title="MAX" style="background-color: #a7a1a1;">
+                    <img src="wiu6p92d5b9r5t9cr4tvv8dwbt3iwiej.png" width="30px">
+                </a>
+                <a href="https://www.avito.ru/brands/c6c33559d3b025e79c7250e197728779?src=sharing" class="social-link" title="Авито" style="background-color: white;">
+                    <img src="hjfdx8xset6e4wlhsrx0tjsx7bs9yxs4.png" width="30px">
+                </a>
+            </div>
+            
+            <p class="cta-text">Остались вопросы? Мы всегда рады помочь вам с выбором!</p>
+        </div>
+    </section>
+ 
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+ 
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+ 
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+ 
+        document.querySelectorAll('.advantage-card, .product-card, .contact-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
